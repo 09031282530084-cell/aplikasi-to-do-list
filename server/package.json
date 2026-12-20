@@ -1,0 +1,12 @@
+{
+  "name": "todolist-server",
+  "version": "1.0.0",
+  "description": "REST API sederhana untuk aplikasi Daftar Keinginanku",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

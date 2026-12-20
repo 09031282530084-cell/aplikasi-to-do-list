@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplikasi daftar keinginan untuk mencatat, mengubah, dan menyelesaikan tugas harian.">
+  <title>Daftar Keinginanku</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎀%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="aplikasi">
+    <header class="kepala">
+      <h1>Daftar Keinginanku 🎀</h1>
+      <p>Catat semua yang mau dikerjakan, lalu centang kalau sudah beres yaa &gt;&lt;</p>
+      <p class="lencana" id="lencanaMode" role="status"></p>
+    </header>
+
+    <noscript><p class="galat">Aplikasi ini butuh JavaScript supaya bisa jalan, tolong aktifkan dulu yaa.</p></noscript>
+
+    <form id="formTugas" class="form-tambah" novalidate>
+      <div class="bidang lebar">
+        <label for="inputJudul">Nama tugas</label>
+        <input id="inputJudul" type="text" maxlength="120" placeholder="Hari ini mau ngerjain apa?" required>
+        <span class="galat" id="galatJudul" aria-live="polite"></span>
+      </div>
+      <div class="bidang">
+        <label for="inputKategori">Kategori</label>
+        <select id="inputKategori">
+          <option>Kuliah</option><option>Organisasi</option><option>Usaha</option><option selected>Pribadi</option>
+        </select>
+      </div>
+      <div class="bidang">
+        <label for="inputPrioritas">Prioritas</label>
+        <select id="inputPrioritas">
+          <option>Rendah</option><option selected>Sedang</option><option>Tinggi</option>
+        </select>
+      </div>
+      <div class="bidang">
+        <label for="inputTenggat">Tenggat</label>
+        <input id="inputTenggat" type="date">
+      </div>
+      <button class="tombol" type="submit">Tambah ✨</button>
+    </form>
+
+    <section class="ringkasan" aria-label="Ringkasan tugas">
+      <p id="teksRingkasan" aria-live="polite"></p>
+      <div class="bar" aria-hidden="true"><div class="bar-isi" id="barIsi"></div></div>
+    </section>
+
+    <div class="alat">
+      <label class="sr-only" for="inputCari">Cari tugas</label>
+      <input id="inputCari" type="search" placeholder="Cari tugas...">
+      <label class="sr-only" for="pilihUrutan">Urutkan tugas</label>
+      <select id="pilihUrutan">
+        <option value="terbaru">Terbaru</option>
+        <option value="tenggat">Tenggat terdekat</option>
+        <option value="prioritas">Prioritas tertinggi</option>
+      </select>
+    </div>
+
+    <div class="filter-baris" role="group" aria-label="Filter status tugas">
+      <button class="filter" data-status="semua" aria-pressed="true">Semua</button>
+      <button class="filter" data-status="aktif" aria-pressed="false">Belum</button>
+      <button class="filter" data-status="selesai" aria-pressed="false">Selesai</button>
+    </div>
+
+    <ul id="daftarTugas" class="daftar"></ul>
+    <p id="pesanKosong" class="kosong" hidden></p>
+
+    <button id="hapusSelesai" class="tombol putih" type="button" hidden>Hapus yang sudah selesai</button>
+  </main>
+
+  <dialog id="dialogEdit" class="dialog-edit" aria-labelledby="judulDialog">
+    <form id="formEdit" novalidate>
+      <h2 id="judulDialog">Ubah tugas</h2>
+      <div class="bidang">
+        <label for="editJudul">Nama tugas</label>
+        <input id="editJudul" type="text" maxlength="120" required>
+        <span class="galat" id="galatEdit" aria-live="polite"></span>
+      </div>
+      <div class="baris-dua">
+        <div class="bidang">
+          <label for="editKategori">Kategori</label>
+          <select id="editKategori"><option>Kuliah</option><option>Organisasi</option><option>Usaha</option><option>Pribadi</option></select>
+        </div>
+        <div class="bidang">
+          <label for="editPrioritas">Prioritas</label>
+          <select id="editPrioritas"><option>Rendah</option><option>Sedang</option><option>Tinggi</option></select>
+        </div>
+      </div>
+      <div class="bidang">
+        <label for="editTenggat">Tenggat</label>
+        <input id="editTenggat" type="date">
+      </div>
+      <div class="aksi-dialog">
+        <button class="tombol putih" type="button" id="batalEdit">Batal</button>
+        <button class="tombol" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/penyimpanan-lokal.js"></script>
+  <script src="js/penyimpanan-api.js"></script>
+  <script src="js/tampilan.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
